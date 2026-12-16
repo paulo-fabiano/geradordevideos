@@ -21,6 +21,9 @@ thumbnail e texto do post com hashtags.
 `blender` usa a mesma cena do `3d`, renderizada no Blender (Cycles) com luz realista. Sem GPU são ~3 s por quadro: conte **cerca de 45 min por vídeo**.
 Ajuste em `BLENDER_SAMPLES`, `BLENDER_SCALE` e `BLENDER_STEP`.
 
+O `.env.example` vem com `WITH_LOCAL_IMAGES=false` e `WITH_BLENDER=false`, para instalar só o visual `3d`. Para usar `imagens` ou `blender`,
+mude para `true` e rode `docker compose up -d --build`.
+
 **Voz:** as vozes `edge-*` (padrão: Francisca, pt-BR) são da Microsoft, gratuitas e exigem internet: o texto narrado é enviado a ela, por um
 acesso não oficial, sem garantia de continuidade nem licença comercial explícita. Para tudo local e licença aberta, use as vozes `kokoro-*`.
 
