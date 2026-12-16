@@ -327,7 +327,7 @@ export function build(stage, W, H) {
     ordered.forEach((s, j) => {
       const key = beatEnv + s.kind + s.spot + (s.color || ''); let it = live.get(key);
       const prev = it && it.segs.at(-1);
-      if (!it || DESTROY.has(prev.effect)) it = new Item(s, b.t0 + 0.12 * j + (n ? 0.15 : 0), beatEnv, stage.look, scene, bridge, offset); else live.delete(key);
+      if (!it || DESTROY.has(prev.effect)) it = new Item(s, n ? b.t0 + 0.15 + 0.12 * j : b.t0 - 1, beatEnv, stage.look, scene, bridge, offset); else live.delete(key);
       if (!items.includes(it)) items.push(it);
       it.segs.push({ t0: b.t0, d: b.t1 - b.t0, effect: s.effect, base: it.place(s, bridge) }); next.set(key, it);
       const u = it.inner.userData; if (u.span || u.float) bridge = { deck: u.span ? u.deck : it.base.y + 0.45, float: u.float };

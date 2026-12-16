@@ -134,6 +134,7 @@ Com objetos explícitos em todas as cenas, `stage.direct()` evita o LLM de dire�
 | Motor pequeno ao dividir quadro com tanque | Reduzir objetos concorrentes e focar no componente que está sendo explicado. |
 | Peças pareciam flutuar | Dar apoio ou fixação coerente. Pedestais resolveram contato, mas viraram repetição: preferir montagem na máquina, bancada ou mãos do personagem. |
 | Cenário bonito, pouca ação | Animar o fenômeno sincronizado à fala; alternar estados antes/depois e conferir trecho animado. |
+| Vídeo abria com o cenário vazio | Os objetos da primeira cena já estão em cena no quadro 0 (`t0 = b.t0 - 1` em `world.js`); confira sempre `frame(0)`. |
 | Não aparecia personagem | Incluir personagem explicitamente no roteiro manual; não esperar que o diretor automático o acrescente. |
 | Código novo não aparecia no render | `app/` é copiado para a imagem Docker. `restart` sozinho não atualiza código. Rebuild quando Docker estiver autorizado. |
 
