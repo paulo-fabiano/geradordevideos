@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fábrica de Shorts</title>
+<style>
+  :root { --bg:#0f1117; --panel:#181b24; --line:#2a2f3d; --text:#e8eaf0; --muted:#9097a8;
+          --accent:#ffb020; --red:#e5484d; --green:#30a46c; --blue:#3e8ef7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:20px 28px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:12px; }
+  header h1 { font-size:20px; margin:0; }
+  header small { color:var(--muted); }
+  main { display:grid; grid-template-columns: 380px 1fr; gap:24px; padding:24px 28px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; }
+  textarea, input, select { width:100%; background:#0f1219; color:var(--text); border:1px solid var(--line);
+          border-radius:8px; padding:9px 10px; font:inherit; }
+  textarea { min-height:70px; resize:vertical; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  button { background:var(--accent); color:#1a1300; border:0; border-radius:8px; padding:10px 14px;
+           font-weight:600; cursor:pointer; font:inherit; font-weight:600; }
+  button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  button.small { padding:5px 10px; font-size:13px; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .actions { display:flex; gap:8px; margin-top:16px; flex-wrap:wrap; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .chip { background:#22283a; border:1px solid var(--line); border-radius:999px; padding:4px 10px; font-size:13px; cursor:pointer; }
+  .chip:hover { border-color:var(--accent); }
+  details { margin-top:14px; } summary { cursor:pointer; color:var(--muted); font-size:13px; }
+  .jobs { display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:16px; align-content:start; }
+  .job { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  .job video, .job .ph { width:100%; aspect-ratio:9/16; background:#000; display:block; object-fit:cover; max-height:520px; }
+  .job .ph { display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px; padding:20px; text-align:center; }
+  .job .body { padding:12px 14px; display:flex; flex-direction:column; gap:8px; }
+  .job h3 { margin:0; font-size:15px; }
+  .job .topic { color:var(--muted); font-size:13px; }
+  .status { font-size:12px; font-weight:600; padding:2px 8px; border-radius:999px; align-self:flex-start; }
+  .s-queued { background:#2a2f3d; } .s-running { background:var(--blue); } .s-done { background:var(--green); }
+  .s-error { background:var(--red); } .s-canceled { background:#555; }
+  .bar { height:6px; background:#0f1219; border-radius:4px; overflow:hidden; }
+  .bar > i { display:block; height:100%; background:var(--accent); transition:width .5s; }
+  .err { white-space:pre-wrap; font-size:12px; color:#ffb4b4; max-height:120px; overflow:auto; background:#1d1215; padding:8px; border-radius:6px; }
+  .caption { font-size:13px; white-space:pre-wrap; background:#0f1219; padding:8px; border-radius:6px; }
+  .scenes { font-size:13px; color:var(--muted); padding-left:18px; margin:0; }
+  .scenes b { color:var(--text); }
+  .empty { color:var(--muted); }
+  .hint { font-size:12px; color:var(--muted); margin-top:6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎬 Fábrica de Shorts</h1>
+  <small>vídeos "cadeia de problemas e soluções", 100% automáticos e open source</small>
+</header>
+<main>
+  <section>
+    <div class="panel">
+      <label for="topic">Tema do vídeo</label>
+      <textarea id="topic" placeholder="Ex.: Como atravessar um rio"></textarea>
+      <div class="actions">
+        <button class="ghost small" id="btn-ideas">💡 Sugerir temas</button>
+        <input id="theme" placeholder="área (opcional): cozinha, espaço..." style="flex:1; min-width:140px; padding:5px 10px">
+      </div>
+      <div class="chips" id="ideas"></div>
+
+      <div class="row">
+        <div><label>Formato</label><select id="format"><option value="cadeia">Problema → solução</option><option value="curiosidade">Curiosidade</option></select></div>
+        <div><label>Visual</label><select id="visual"><option value="3d">Mundo 3D (rápido)</option><option value="blender">Mundo 3D no Blender (bonito, lento)</option><option value="imagens">Ilustrações (IA)</option></select></div>
+      </div>
+      <label>Fatos para o roteiro (opcional, evita que a IA invente)</label>
+      <textarea id="context" placeholder="Cole aqui um texto com as informações corretas sobre o tema"></textarea>
+      <div class="row">
+        <div><label>Etapas</label><input type="number" id="steps" min="3" max="14" value="9"></div>
+        <div><label>Voz</label><select id="voice"></select></div>
+      </div>
+      <div class="row">
+        <div><label>Personagem</label><select id="character"></select></div>
+        <div><label>Música</label><select id="music"></select></div>
+      </div>
+      <div class="row">
+        <div><label>Nome do canal</label><input id="channel" maxlength="40" placeholder="Meu Canal"></div>
+        <div><label>@ do canal</label><input id="handle" maxlength="40" placeholder="@meucanal"></div>
+      </div>
+      <label>Imagens (só no visual de ilustrações)</label>
+      <select id="image_provider"></select>
+      <div class="hint">local = Stable Diffusion no seu PC · pollinations = API gratuita online · procedural = sem IA (rápido)</div>
+
+      <details>
+        <summary>Avançado</summary>
+        <label>Estilo visual (inglês, vai em todos os prompts de imagem)</label>
+        <input id="style">
+        <label>Roteiro pronto em JSON (opcional, pula o LLM)</label>
+        <textarea id="script" placeholder='{"title": "...", "scenes": [{"label": "...", "narration": "...", "image_prompt": "..."}]}'></textarea>
+      </details>
+
+      <div class="actions">
+        <button id="btn-create">Gerar vídeo</button>
+        <button class="ghost" id="btn-batch">Gerar lote</button>
+        <input type="number" id="batch-count" min="1" max="30" value="5" style="width:70px" title="quantidade do lote">
+      </div>
+      <div class="hint" id="msg"></div>
+    </div>
+  </section>
+  <section>
+    <div class="jobs" id="jobs"><p class="empty">Nenhum vídeo ainda.</p></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const api = async (path, opts = {}) => {
+  const r = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+  return r.json();
+};
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const msg = (t) => ($("msg").textContent = t || "");
+const STATUS = { queued: "na fila", running: "gerando", done: "pronto", error: "erro", canceled: "cancelado" };
+
+function fill(sel, items, def, labels = {}) {
+  $(sel).innerHTML = items.map((i) => `<option value="${esc(i)}" ${i === def ? "selected" : ""}>${esc(labels[i] || i)}</option>`).join("");
+}
+
+async function loadOptions() {
+  const o = await api("/api/options");
+  fill("voice", o.voices, o.defaults.voice, o.voice_labels);
+  fill("character", o.characters, o.defaults.character);
+  fill("music", o.music, o.defaults.music);
+  fill("image_provider", o.image_providers, o.defaults.image_provider);
+  $("style").value = o.defaults.style; $("steps").value = o.defaults.steps;
+  for (const k of ["visual", "format", "channel", "handle"]) $(k).value = localStorage.getItem(k) || o.defaults[k];
+}
+
+function params() {
+  const p = {
+    steps: +$("steps").value, voice: $("voice").value, character: $("character").value,
+    music: $("music").value, image_provider: $("image_provider").value,
+  };
+  for (const k of ["visual", "format", "channel", "handle"]) { const v = $(k).value.trim(); localStorage.setItem(k, v); if (v) p[k] = v; }
+  if ($("style").value.trim()) p.style = $("style").value.trim();
+  return p;
+}
+
+$("btn-create").onclick = async () => {
+  const topic = $("topic").value.trim();
+  const p = params();
+  if ($("context").value.trim()) p.context = $("context").value.trim();
+  const raw = $("script").value.trim();
+  if (raw) {
+    try { p.script = JSON.parse(raw); } catch { return msg("JSON do roteiro inválido."); }
+  }
+  if (!topic) return msg("Escreva um tema.");
+  try { await api("/api/jobs", { method: "POST", body: JSON.stringify({ topic, ...p }) }); msg("Na fila!"); refresh(); }
+  catch (e) { msg("Erro: " + e.message); }
+};
+
+$("btn-ideas").onclick = async (ev) => {
+  ev.target.disabled = true; msg("Pensando em temas (LLM local, pode levar alguns segundos)...");
+  try {
+    const { ideas } = await api("/api/ideas", { method: "POST", body: JSON.stringify({ theme: $("theme").value, count: 8 }) });
+    $("ideas").innerHTML = ideas.map((i) => `<span class="chip">${esc(i)}</span>`).join("");
+    document.querySelectorAll("#ideas .chip").forEach((c) => (c.onclick = () => ($("topic").value = c.textContent)));
+    msg("");
+  } catch (e) { msg("Erro: " + e.message); }
+  ev.target.disabled = false;
+};
+
+$("btn-batch").onclick = async (ev) => {
+  ev.target.disabled = true; msg("Criando lote...");
+  const p = params(); delete p.style;
+  try {
+    const r = await api("/api/batch", { method: "POST", body: JSON.stringify({ theme: $("theme").value || $("topic").value, count: +$("batch-count").value, ...p }) });
+    msg(`${r.ids.length} vídeos na fila.`); refresh();
+  } catch (e) { msg("Erro: " + e.message); }
+  ev.target.disabled = false;
+};
+
+async function act(id, action) {
+  if (action === "delete") { if (!confirm("Apagar este vídeo?")) return; await api(`/api/jobs/${id}`, { method: "DELETE" }); }
+  else await api(`/api/jobs/${id}/${action}`, { method: "POST" });
+  refresh();
+}
+
+const rendered = {};
+function card(j) {
+  const pct = Math.round((j.progress || 0) * 100);
+  const media = j.has_video
+    ? `<video controls preload="metadata" poster="/api/jobs/${j.id}/thumbnail" src="/api/jobs/${j.id}/video"></video>`
+    : `<div class="ph">${j.status === "running" ? esc(j.stage) + "<br>" + pct + "%" : STATUS[j.status]}</div>`;
+  const scenes = j.script ? `<details><summary>Roteiro (${j.script.scenes.length} cenas)</summary><ol class="scenes">${
+    j.script.scenes.map((s) => `<li><b>${esc(s.label)}</b> — ${esc(s.narration)}</li>`).join("")}</ol></details>` : "";
+  const buttons = [
+    j.has_video && `<a href="/api/jobs/${j.id}/video" download><button class="small">Baixar</button></a>`,
+    ["error", "canceled", "done"].includes(j.status) && `<button class="ghost small" onclick="act('${j.id}','retry')">Refazer</button>`,
+    ["error", "done"].includes(j.status) && `<button class="ghost small" title="novo roteiro e novas imagens" onclick="act('${j.id}','retry?fresh=true')">Do zero</button>`,
+    ["queued", "running"].includes(j.status) && `<button class="ghost small" onclick="act('${j.id}','cancel')">Cancelar</button>`,
+    `<button class="ghost small" onclick="act('${j.id}','delete')">Apagar</button>`,
+  ].filter(Boolean).join(" ");
+  return `<div class="job" id="job-${j.id}">
+    ${media}
+    <div class="body">
+      <span class="status s-${j.status}">${STATUS[j.status]}</span>
+      <h3>${esc(j.title || j.topic)}</h3>
+      ${j.title ? `<div class="topic">${esc(j.topic)}</div>` : ""}
+      ${["queued", "running"].includes(j.status) ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ""}
+      ${j.error ? `<div class="err">${esc(j.error)}</div>` : ""}
+      ${j.caption ? `<div class="caption">${esc(j.caption)}</div>` : ""}
+      ${scenes}
+      <div>${buttons}</div>
+    </div></div>`;
+}
+
+async function refresh() {
+  let jobs;
+  try { jobs = await api("/api/jobs"); } catch { return; }
+  const box = $("jobs");
+  if (!jobs.length) { box.innerHTML = '<p class="empty">Nenhum vídeo ainda.</p>'; return; }
+  // só re-renderiza cards que mudaram (não interrompe vídeos tocando)
+  const ids = jobs.map((j) => j.id);
+  if (box.querySelector(".empty")) box.innerHTML = "";
+  [...box.children].forEach((el) => { if (!ids.includes(el.id.slice(4))) { el.remove(); delete rendered[el.id.slice(4)]; } });
+  jobs.forEach((j, idx) => {
+    const sig = `${j.status}|${j.progress}|${j.stage}|${j.title}|${!!j.caption}`;
+    let el = $("job-" + j.id);
+    if (!el || rendered[j.id] !== sig) {
+      const tmp = document.createElement("div"); tmp.innerHTML = card(j);
+      const fresh = tmp.firstElementChild;
+      el ? el.replaceWith(fresh) : box.appendChild(fresh);
+      el = fresh; rendered[j.id] = sig;
+    }
+    if (box.children[idx] !== el) box.insertBefore(el, box.children[idx]);
+  });
+}
+
+loadOptions().catch((e) => msg("API indisponível: " + e.message));
+refresh();
+setInterval(refresh, 2500);
+</script>
+</body>
+</html>

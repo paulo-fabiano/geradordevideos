@@ -1,0 +1,262 @@
+{
+  "title": "Por que sua moto engasga quando está fria?",
+  "description": "Ela pega, engasga e morre, justo no dia em que você está atrasado. Não é preguiça: o segredo está no que acontece com a gasolina dentro do motor gelado.",
+  "hashtags": [
+    "MagnataMotos",
+    "MotoFria",
+    "Motos",
+    "Curiosidades",
+    "Motociclista"
+  ],
+  "environment": "oficina",
+  "time": "dia",
+  "scenes": [
+    {
+      "type": "intro",
+      "label": "LIGOU E MORREU",
+      "narration": "A moto pega, você acelera e ela morre na sua cara. Segunda-feira, frio, você atrasado, e parece que nem ela quer ir trabalhar.",
+      "image_prompt": "LIGOU E MORREU",
+      "environment": "oficina",
+      "shot": "medio",
+      "focus": "conjunto",
+      "subtitle": "Justo hoje?",
+      "keywords": [
+        "morre",
+        "atrasado"
+      ],
+      "objects": [
+        {
+          "kind": "motorcycle",
+          "spot": "centro",
+          "effect": "engasgar",
+          "color": "padrao"
+        },
+        {
+          "kind": "mechanic",
+          "spot": "esquerda",
+          "effect": "reagir",
+          "color": "padrao"
+        }
+      ]
+    },
+    {
+      "type": "problema",
+      "label": "ONTEM FUNCIONAVA",
+      "narration": "O estranho é que ontem ela estava perfeita. E pode ser que não tenha nada quebrado, porque a pista está escondida dentro do motor gelado.",
+      "image_prompt": "ONTEM FUNCIONAVA",
+      "environment": "oficina",
+      "shot": "orbita",
+      "focus": "conjunto",
+      "subtitle": "Cadê o defeito?",
+      "keywords": [
+        "perfeita",
+        "escondida"
+      ],
+      "objects": [
+        {
+          "kind": "motorcycle",
+          "spot": "centro",
+          "effect": "nenhum",
+          "color": "padrao"
+        },
+        {
+          "kind": "mechanic",
+          "spot": "esquerda",
+          "effect": "ajustar",
+          "color": "padrao"
+        }
+      ]
+    },
+    {
+      "type": "problema",
+      "label": "GASOLINA GELADA",
+      "narration": "Acontece que a gasolina só queima bem quando vira vapor. Com o motor frio, boa parte dela continua líquida e gruda nas paredes, igual gordura em panela fria.",
+      "image_prompt": "GASOLINA GELADA",
+      "environment": "oficina",
+      "shot": "perto",
+      "focus": "engine",
+      "subtitle": "Ela precisa virar vapor",
+      "keywords": [
+        "vapor",
+        "gruda"
+      ],
+      "objects": [
+        {
+          "kind": "motorcycle",
+          "spot": "centro",
+          "effect": "frio",
+          "color": "padrao"
+        },
+        {
+          "kind": "mechanic",
+          "spot": "esquerda",
+          "effect": "apontar",
+          "color": "padrao"
+        }
+      ]
+    },
+    {
+      "type": "problema",
+      "label": "SOBRA AR",
+      "narration": "Aí a conta não fecha. O ar entra à vontade, mas falta vapor de gasolina para acompanhar, e o motor recebe uma mistura fraca demais.",
+      "image_prompt": "SOBRA AR",
+      "environment": "oficina",
+      "shot": "perto",
+      "focus": "carburetor",
+      "subtitle": "Ar azul, gasolina dourada",
+      "keywords": [
+        "ar",
+        "fraca"
+      ],
+      "objects": [
+        {
+          "kind": "motorcycle",
+          "spot": "centro",
+          "effect": "misturar",
+          "color": "padrao"
+        }
+      ]
+    },
+    {
+      "type": "problema",
+      "label": "ACENDE OU NÃO?",
+      "narration": "Quando a vela solta a faísca, ela encontra pouco para queimar. Uma hora acende, na outra falha, e é esse tropeço que você sente como engasgo.",
+      "image_prompt": "ACENDE OU NÃO?",
+      "environment": "oficina",
+      "shot": "perto",
+      "focus": "spark_plug",
+      "subtitle": "É esse o tropeço",
+      "keywords": [
+        "faísca",
+        "engasgo"
+      ],
+      "objects": [
+        {
+          "kind": "motorcycle",
+          "spot": "centro",
+          "effect": "centelhar",
+          "color": "padrao"
+        },
+        {
+          "kind": "mechanic",
+          "spot": "esquerda",
+          "effect": "reagir",
+          "color": "padrao"
+        }
+      ]
+    },
+    {
+      "type": "solucao",
+      "label": "O TRUQUE DO AFOGADOR",
+      "narration": "E aqui vem o que muita gente entende ao contrário. O afogador clássico não joga gasolina, ele fecha a passagem do ar, e assim a mistura fica forte para pegar.",
+      "image_prompt": "O TRUQUE DO AFOGADOR",
+      "environment": "oficina",
+      "shot": "baixo",
+      "focus": "carburetor",
+      "subtitle": "Ele corta o ar",
+      "keywords": [
+        "contrário",
+        "afogador"
+      ],
+      "objects": [
+        {
+          "kind": "motorcycle",
+          "spot": "centro",
+          "effect": "enriquecer",
+          "color": "padrao"
+        },
+        {
+          "kind": "mechanic",
+          "spot": "esquerda",
+          "effect": "apontar",
+          "color": "padrao"
+        }
+      ]
+    },
+    {
+      "type": "solucao",
+      "label": "E NA INJETADA?",
+      "narration": "Já a moto injetada faz isso sozinha. Um sensor percebe que o motor está frio, avisa a central, e ela manda mais gasolina sem você mexer em nada.",
+      "image_prompt": "E NA INJETADA?",
+      "environment": "oficina",
+      "shot": "perto",
+      "focus": "injector",
+      "subtitle": "O sensor sente o frio",
+      "keywords": [
+        "sozinha",
+        "sensor"
+      ],
+      "objects": [
+        {
+          "kind": "motorcycle",
+          "spot": "centro",
+          "effect": "injetar",
+          "color": "padrao"
+        },
+        {
+          "kind": "mechanic",
+          "spot": "esquerda",
+          "effect": "apontar",
+          "color": "padrao"
+        }
+      ]
+    },
+    {
+      "type": "solucao",
+      "label": "ESQUENTOU, PASSOU",
+      "narration": "Conforme o motor esquenta, a gasolina volta a virar vapor, você solta o afogador, e aquela moto que morreu na sua cara agora ronca lisinha.",
+      "image_prompt": "ESQUENTOU, PASSOU",
+      "environment": "oficina",
+      "shot": "perto",
+      "focus": "engine",
+      "subtitle": "A mistura se acerta",
+      "keywords": [
+        "esquenta",
+        "lisinha"
+      ],
+      "objects": [
+        {
+          "kind": "motorcycle",
+          "spot": "centro",
+          "effect": "aquecer",
+          "color": "padrao"
+        },
+        {
+          "kind": "mechanic",
+          "spot": "esquerda",
+          "effect": "apontar",
+          "color": "padrao"
+        }
+      ]
+    },
+    {
+      "type": "final",
+      "label": "AGORA VOCÊ SABE",
+      "narration": "Então, na próxima manhã gelada, você já sabe o segredo: não é preguiça, é frio. Mas se ela engasgar quente também, aí é oficina. A sua é carburada ou injetada?",
+      "image_prompt": "AGORA VOCÊ SABE",
+      "environment": "estrada",
+      "shot": "geral",
+      "focus": "conjunto",
+      "subtitle": "Carburada ou injetada?",
+      "keywords": [
+        "segredo",
+        "carburada",
+        "injetada"
+      ],
+      "objects": [
+        {
+          "kind": "motorcycle",
+          "spot": "centro",
+          "effect": "nenhum",
+          "color": "padrao"
+        },
+        {
+          "kind": "mechanic",
+          "spot": "esquerda",
+          "effect": "apontar",
+          "color": "padrao"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+name: fabrica-shorts
+
+x-app: &app
+  image: fabrica-shorts:latest
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - ./data:/data:z
+    - ./assets:/app/assets:z
+  restart: unless-stopped
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+
+  api:
+    <<: *app
+    build:
+      context: .
+      args:
+        WITH_LOCAL_IMAGES: ${WITH_LOCAL_IMAGES:-true}
+        WITH_BLENDER: ${WITH_BLENDER:-true}
+        TORCH_INDEX: ${TORCH_INDEX:-https://download.pytorch.org/whl/cpu}
+    ports:
+      - "${PORT:-8000}:8000"
+    depends_on:
+      - ollama
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "app.worker"]
+    depends_on:
+      - ollama
+      - api
+
+volumes:
+  ollama:

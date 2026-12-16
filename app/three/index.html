@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
+<script type="module">
+import { build } from './world.js';
+import { PROPS } from './kit.js';
+window.propNames = Object.keys(PROPS);
+window.start = (stage, w, h) => { window.world = build(stage, w, h); };
+window.frame = (t) => { world.renderAt(t); return world.canvas.toDataURL('image/jpeg', 0.93).slice(23); };
+window.dump = (ts) => ts.map((t) => world.dumpAt(t));
+window.look = () => world.look;
+window.ready = true;
+</script>
