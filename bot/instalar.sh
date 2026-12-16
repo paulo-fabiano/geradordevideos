@@ -11,15 +11,18 @@ falta() { printf '\nFALTA: %s\n\nResolva com:\n  %s\n\nDepois rode este script d
 
 # comandos de instalação conforme o sistema
 if command -v dnf >/dev/null; then
-  ADMIN=wheel; INSTALA="sudo dnf -y install"
+  INSTALA="sudo dnf -y install"
   DOCKER="sudo dnf -y install dnf-plugins-core && sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo && sudo dnf -y install docker-ce docker-ce-cli containerd.io docker-compose-plugin && sudo systemctl enable --now docker"
 else
-  ADMIN=sudo; INSTALA="sudo apt-get install -y"
+  INSTALA="sudo apt-get install -y"
   DOCKER="curl -fsSL https://get.docker.com | sudo sh"
 fi
 
 passo "Conferindo o servidor"
-[ "$(id -u)" -ne 0 ] || falta "um usuário comum (não rode como root)" "useradd -m -s /bin/bash magnata; usermod -aG $ADMIN magnata; passwd magnata; su - magnata   # e baixe o projeto de novo, na pasta dele"
+if [ "$(id -u)" -eq 0 ]; then
+  echo "AVISO: rodando como root. O Codex executa comandos neste servidor; use um servidor só para isto."
+  command -v sudo >/dev/null || sudo() { "$@"; }
+fi
 command -v docker >/dev/null || falta "Docker" "$DOCKER && sudo usermod -aG docker $USER   # depois saia do usuário e entre de novo"
 docker info >/dev/null 2>&1 || falta "permissão para usar o Docker" "sudo systemctl enable --now docker && sudo usermod -aG docker $USER   # depois saia do usuário e entre de novo"
 docker compose version >/dev/null 2>&1 || falta "Docker Compose" "$INSTALA docker-compose-plugin"

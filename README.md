@@ -122,7 +122,7 @@ O bot ([bot/bot.py](bot/bot.py)) recebe o tema pelo Telegram, gera o vídeo e de
 faltarem é o Codex (login da conta ChatGPT); se ele falhar ou atingir o limite, o código anterior volta e o Ollama escreve o roteiro.
 Ele busca as mensagens no Telegram, então não precisa de domínio nem de porta aberta, e só responde ao dono configurado.
 
-Num servidor Linux, com um usuário comum que tenha `sudo`:
+Num servidor Linux, de preferência só para isto e com um usuário comum que tenha `sudo`:
 
 ```bash
 git clone https://github.com/paulo-fabiano/geradordevideos.git
