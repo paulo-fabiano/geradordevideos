@@ -9,13 +9,22 @@ CONFIG="$HOME/.config/fabrica-bot.env"
 passo() { printf '\n==> %s\n' "$*"; }
 falta() { printf '\nFALTA: %s\n\nResolva com:\n  %s\n\nDepois rode este script de novo.\n' "$1" "$2" >&2; exit 1; }
 
+# comandos de instalação conforme o sistema
+if command -v dnf >/dev/null; then
+  ADMIN=wheel; INSTALA="sudo dnf -y install"
+  DOCKER="sudo dnf -y install dnf-plugins-core && sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo && sudo dnf -y install docker-ce docker-ce-cli containerd.io docker-compose-plugin && sudo systemctl enable --now docker"
+else
+  ADMIN=sudo; INSTALA="sudo apt-get install -y"
+  DOCKER="curl -fsSL https://get.docker.com | sudo sh"
+fi
+
 passo "Conferindo o servidor"
-[ "$(id -u)" -ne 0 ] || falta "um usuário comum (não rode como root)" "adduser magnata && usermod -aG sudo,docker magnata   # depois entre por ssh com ele"
-command -v docker >/dev/null || falta "Docker" "curl -fsSL https://get.docker.com | sudo sh && sudo usermod -aG docker $USER   # depois saia e entre de novo no ssh"
-docker info >/dev/null 2>&1 || falta "permissão para usar o Docker" "sudo systemctl enable --now docker && sudo usermod -aG docker $USER   # depois saia e entre de novo no ssh"
-docker compose version >/dev/null 2>&1 || falta "Docker Compose" "sudo apt install docker-compose-plugin"
-python3 -c 'import sys; sys.exit(sys.version_info < (3, 8))' 2>/dev/null || falta "Python 3.8 ou mais novo" "sudo apt install python3"
-python3 -c 'import requests' 2>/dev/null || falta "biblioteca requests do Python" "sudo apt install python3-requests"
+[ "$(id -u)" -ne 0 ] || falta "um usuário comum (não rode como root)" "useradd -m -s /bin/bash magnata; usermod -aG $ADMIN magnata; passwd magnata; su - magnata   # e baixe o projeto de novo, na pasta dele"
+command -v docker >/dev/null || falta "Docker" "$DOCKER && sudo usermod -aG docker $USER   # depois saia do usuário e entre de novo"
+docker info >/dev/null 2>&1 || falta "permissão para usar o Docker" "sudo systemctl enable --now docker && sudo usermod -aG docker $USER   # depois saia do usuário e entre de novo"
+docker compose version >/dev/null 2>&1 || falta "Docker Compose" "$INSTALA docker-compose-plugin"
+python3 -c 'import sys; sys.exit(sys.version_info < (3, 8))' 2>/dev/null || falta "Python 3.8 ou mais novo" "$INSTALA python3"
+python3 -c 'import requests' 2>/dev/null || falta "biblioteca requests do Python" "$INSTALA python3-requests"
 command -v codex >/dev/null || falta "Codex" "curl -fsSL https://chatgpt.com/codex/install.sh | sh"
 echo "$(nproc) núcleos, $(free -g | awk '/^Mem/{print $2}') GB de RAM, $(df -BG --output=avail . | tail -1 | tr -d ' G') GB livres no disco (recomendado: 12 / 16 / 40)"
 
